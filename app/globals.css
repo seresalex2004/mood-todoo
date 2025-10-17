@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Card styles */
+@layer components {
+  .card {
+    @apply rounded-2xl shadow-soft p-6 bg-white/80 backdrop-blur border border-gray-100;
+  }
+  .btn {
+    @apply px-4 py-2 rounded-xl font-medium transition hover:opacity-90 active:scale-95;
+  }
+  .btn-primary {
+    @apply btn bg-gray-900 text-white;
+  }
+  .btn-outline {
+    @apply btn border border-gray-300 bg-white text-gray-800;
+  }
+  .chip {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium border;
+  }
+}
+
+/* ===================== */
+/* Extra colorful styling */
+/* ===================== */
+
+@keyframes float-blob {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.03); }
+}
+
+@layer components {
+  .title-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-600 via-rose-600 to-amber-600;
+  }
+  .btn-joy {
+    @apply btn text-white bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-400 shadow-soft;
+  }
+  .btn-joy:hover {
+    filter: brightness(1.05);
+  }
+  .card-bright {
+    @apply card border-transparent bg-white/70;
+    background-image: linear-gradient(white, white), linear-gradient(135deg, #a78bfa, #f472b6, #fb923c, #34d399);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border: 1px solid transparent;
+  }
+  .chip-joy {
+    @apply chip border-transparent text-gray-900 bg-gradient-to-r from-amber-100 via-pink-100 to-violet-100;
+  }
+}
+
+/* Theme variable driven helpers */
+@layer components {
+  .accent-bg { background: var(--accent); }
+  .accent-grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .accent-dot { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: var(--accent); }
+  .title-accent { 
+    background-image: linear-gradient(90deg, var(--accent), var(--accent-2)); 
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn-accent { @apply btn text-white shadow-soft; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .btn-accent:hover { filter: brightness(1.05); }
+}
+
+/* Fullscreen layout tweaks */
+:root, html, body {
+  height: 100dvh;
+}
+body {
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-via), var(--bg-to)) center/cover no-repeat fixed;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
